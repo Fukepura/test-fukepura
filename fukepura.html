@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フケプラ｜副業・兼業支援プラットフォーム</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF4FC;
+  --bg-soft:#F5FAFE;
+  --card:#FFFFFF;
+  --primary:#2F7CB8;
+  --primary-dark:#1F5A8A;
+  --primary-soft:#D8ECF9;
+  --line:#C9E1F2;
+  --text:#222222;
+  --text-soft:#5C6B75;
+  --success:#3E9C6F;
+  --success-soft:#E1F3E8;
+  --warn:#C98A2E;
+  --warn-soft:#FBEEDA;
+  --danger:#C24949;
+  --danger-soft:#FBE7E7;
+  --radius:18px;
+  --radius-sm:11px;
+  --shadow:0 6px 20px rgba(31,90,138,0.10);
+  --font-display:'Kosugi Maru','UD デジタル教科書体 N-B','BIZ UDPGothic',sans-serif;
+  --font-body:'BIZ UDPGothic','UD デジタル教科書体 N-R','Yu Gothic','Hiragino Maru Gothic ProN',sans-serif;
+  /* 読みやすさを揃えるための文字サイズスケール */
+  --fs-xs:13px;
+  --fs-sm:14.5px;
+  --fs-base:16.5px;
+  --fs-md:18px;
+  --fs-lg:20px;
+  --fs-xl:24px;
+  --fs-xxl:28px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:var(--fs-base);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+  word-break:break-word;
+}
+button, input, select, textarea{ font-family:inherit; font-size:var(--fs-base); }
+a{ color:var(--primary-dark); }
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:700; margin:0 0 8px; color:var(--text); }
+h2{ font-size:var(--fs-xl); }
+h3{ font-size:var(--fs-md); }
+p{ margin:0 0 10px; font-size:var(--fs-base); }
+img{max-width:100%;}
+:focus-visible{ outline:3px solid var(--primary); outline-offset:2px; }
+
+.container{ max-width:1000px; margin:0 auto; padding:0 18px 60px; }
+@media (max-width:480px){
+  .container{ padding:0 14px 50px; }
+}
+
+/* ---------- header ---------- */
+.topbar{
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:40;
+  box-shadow:0 2px 10px rgba(31,90,138,0.06);
+}
+.topbar-inner{
+  max-width:1000px; margin:0 auto; padding:12px 18px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.brand{ display:flex; align-items:center; gap:10px; margin-right:auto; cursor:pointer; }
+.brand-mark{
+  width:44px;height:44px;border-radius:12px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center; flex:none;
+}
+.brand-mark svg, .login-hero .mark svg{ display:block; }
+.brand-text h1{ font-size:var(--fs-lg); margin:0; }
+.brand-text span{ font-size:var(--fs-xs); color:var(--text-soft); }
+.session-chip{
+  background:var(--primary-soft); color:var(--primary-dark);
+  border-radius:999px; padding:7px 14px; font-size:var(--fs-sm); font-weight:700;
+  display:flex; align-items:center; gap:6px;
+}
+.topbar-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+
+/* ---------- buttons ---------- */
+.btn{
+  border:none; border-radius:999px; padding:12px 22px; font-weight:700;
+  cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease;
+  white-space:nowrap;
+}
+.btn:active{ transform:scale(.97); }
+.btn-primary{ background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(47,124,184,.30); }
+.btn-primary:hover{ background:var(--primary-dark); box-shadow:0 6px 16px rgba(31,90,138,.35); }
+.btn-outline{ background:#fff; color:var(--primary-dark); border:2px solid var(--primary-soft); }
+.btn-outline:hover{ background:var(--primary-soft); border-color:var(--primary); }
+.btn-ghost{ background:transparent; color:var(--text-soft); border:2px solid transparent; }
+.btn-ghost:hover{ background:var(--bg-soft); color:var(--text); }
+.btn-sm{ padding:8px 16px; font-size:var(--fs-sm); }
+.btn-block{ width:100%; justify-content:center; }
+.btn[disabled]{ opacity:.5; cursor:not-allowed; }
+
+/* ---------- cards / layout ---------- */
+.card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin-bottom:20px; }
+.card-soft{ background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+.section-title{ display:flex; align-items:center; gap:10px; margin:32px 0 14px; }
+.section-title h3{ margin:0; }
+.section-title .num{ background:var(--primary); color:#fff; width:30px;height:30px;border-radius:9px; display:flex;align-items:center;justify-content:center; font-family:var(--font-display); font-size:var(--fs-sm); flex:none;}
+.grid{ display:grid; gap:18px; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); }
+.muted{ color:var(--text-soft); font-size:var(--fs-sm); }
+.divider{ border:none; border-top:1px solid var(--line); margin:18px 0; }
+.back-link{ display:inline-flex; align-items:center; gap:6px; color:var(--primary-dark); font-weight:700; font-size:var(--fs-sm); cursor:pointer; background:none;border:none;padding:6px 0; margin-bottom:6px; }
+@media (max-width:480px){
+  .card{ padding:18px; }
+  .card-soft{ padding:16px; }
+}
+
+/* ---------- tags / badges ---------- */
+.tag{ display:inline-block; background:var(--primary-soft); color:var(--primary-dark); border-radius:999px; padding:4px 12px; font-size:var(--fs-xs); font-weight:700; margin:2px 4px 2px 0; }
+.badge{ display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 14px; font-size:var(--fs-xs); font-weight:700; }
+.badge-応募中{ background:var(--warn-soft); color:var(--warn); }
+.badge-面接設定済み{ background:var(--primary-soft); color:var(--primary-dark); }
+.badge-仕事中{ background:#E9E3FB; color:#6A4FC2; }
+.badge-提出済み{ background:#FDEBD6; color:#B9631A; }
+.badge-完了{ background:var(--success-soft); color:var(--success); }
+
+/* ---------- forms ---------- */
+.form-group{ margin-bottom:16px; }
+.form-group label{ display:block; font-weight:700; margin-bottom:6px; font-size:var(--fs-sm); }
+.form-group .hint{ font-size:var(--fs-xs); color:var(--text-soft); margin-top:4px; }
+input[type=text], input[type=number], input[type=date], input[type=datetime-local], select, textarea{
+  width:100%; border:2px solid var(--line); border-radius:var(--radius-sm); padding:11px 14px;
+  background:#fff; color:var(--text); font-size:var(--fs-base); transition:border-color .15s ease;
+}
+input:focus, select:focus, textarea:focus{ border-color:var(--primary); }
+input.input-error, select.input-error, textarea.input-error{ border-color:var(--danger); background:var(--danger-soft); }
+.field-error{ color:var(--danger); font-size:var(--fs-xs); font-weight:700; margin-top:5px; }
+textarea{ resize:vertical; min-height:90px; }
+.row-2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:560px){ .row-2{ grid-template-columns:1fr; } }
+
+/* ---------- 保存エラーバナー ---------- */
+.save-error-banner{
+  display:none; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;
+  background:var(--danger-soft); color:var(--danger); font-weight:700; font-size:var(--fs-sm);
+  padding:10px 16px; text-align:center; position:sticky; top:0; z-index:50;
+  border-bottom:1px solid #f0c6c6;
+}
+.save-error-banner button{
+  background:var(--danger); color:#fff; border:none; border-radius:999px; padding:6px 16px;
+  font-weight:700; cursor:pointer; font-size:var(--fs-xs); transition:background-color .15s ease;
+}
+.save-error-banner button:hover{ background:#a53a3a; }
+
+/* ---------- stepper (signature element) ---------- */
+.stepper{ display:flex; align-items:flex-start; margin:22px 0 8px; }
+.step{ flex:1; min-width:0; text-align:center; position:relative; }
+.step .dot{
+  width:34px;height:34px;border-radius:50%; margin:0 auto 8px; display:flex;align-items:center;justify-content:center;
+  background:var(--bg-soft); border:3px solid var(--line); color:var(--text-soft); font-weight:700; font-size:var(--fs-sm);
+}
+.step.done .dot{ background:var(--primary); border-color:var(--primary); color:#fff; }
+.step.current .dot{ background:#fff; border-color:var(--primary); color:var(--primary-dark); box-shadow:0 0 0 4px var(--primary-soft); }
+.step .label{ font-size:var(--fs-xs); color:var(--text-soft); font-weight:700; }
+.step.done .label, .step.current .label{ color:var(--primary-dark); }
+.step:not(:last-child)::after{
+  content:''; position:absolute; top:17px; left:calc(50% + 22px); width:calc(100% - 44px); height:3px; background:var(--line); z-index:0;
+}
+.step.done:not(:last-child)::after{ background:var(--primary); }
+@media (max-width:480px){
+  .step .dot{ width:24px; height:24px; font-size:11px; }
+  .step .label{ font-size:10px; line-height:1.3; }
+  .step:not(:last-child)::after{ top:12px; left:calc(50% + 15px); width:calc(100% - 30px); }
+}
+
+/* ---------- login screen ---------- */
+.login-wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:30px 18px; }
+.login-box{ max-width:760px; width:100%; }
+.login-hero{ text-align:center; margin-bottom:30px; }
+.login-hero .mark{ width:74px;height:74px; border-radius:20px; background:var(--primary); display:flex;align-items:center;justify-content:center;margin:0 auto 14px; box-shadow:0 8px 22px rgba(47,124,184,.35); }
+.role-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:640px){ .role-grid{ grid-template-columns:1fr; } }
+.role-card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px; text-align:center; border:2px solid transparent; }
+.role-card .icon{ font-size:38px; margin-bottom:8px; }
+.role-card ul{ text-align:left; font-size:var(--fs-sm); color:var(--text-soft); padding-left:20px; margin:12px 0 18px; }
+
+/* ---------- job card ---------- */
+.job-card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; display:flex; flex-direction:column; gap:8px; }
+.job-card h3{ font-size:var(--fs-md); margin-bottom:2px; }
+.job-reward{ font-family:var(--font-display); color:var(--primary-dark); font-size:var(--fs-lg); }
+.filter-bar{ display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; margin-bottom:22px; }
+.filter-bar .form-group{ margin-bottom:0; flex:1; min-width:160px; }
+
+/* ---------- chat ---------- */
+.chat-box{ background:var(--bg-soft); border-radius:var(--radius-sm); padding:16px; max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+.msg{ max-width:80%; padding:10px 14px; border-radius:14px; font-size:var(--fs-base); }
+.msg .meta{ font-size:var(--fs-xs); opacity:.65; margin-top:3px; }
+.msg-worker{ align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px; }
+.msg-company{ align-self:flex-end; background:var(--primary); color:#fff; border-bottom-right-radius:4px; }
+.chat-input{ display:flex; gap:10px; margin-top:12px; }
+.chat-input textarea{ min-height:48px; }
+.empty-chat{ text-align:center; color:var(--text-soft); font-size:var(--fs-sm); padding:16px; }
+
+/* ---------- review / eval item ---------- */
+.review-item{ border-bottom:1px solid var(--line); padding:12px 0; }
+.review-item:last-child{ border-bottom:none; }
+.stars{ color:#E8A93A; letter-spacing:2px; }
+
+/* ---------- modal ---------- */
+.modal-overlay{ position:fixed; inset:0; background:rgba(20,40,55,.45); display:flex; align-items:center; justify-content:center; z-index:100; padding:18px; }
+.modal-box{ background:#fff; border-radius:var(--radius); max-width:540px; width:100%; max-height:88vh; overflow-y:auto; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+.modal-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.modal-head h2{ font-size:var(--fs-md); }
+.modal-close{ background:none; border:none; font-size:22px; cursor:pointer; color:var(--text-soft); line-height:1; padding:4px; transition:color .15s ease; }
+.modal-close:hover{ color:var(--danger); }
+@media (max-width:480px){ .modal-box{ padding:18px; } }
+
+/* ---------- footer nav mobile ---------- */
+.applicant-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.applicant-row:last-child{ border-bottom:none; }
+.toast{ position:fixed; bottom:26px; left:50%; transform:translateX(-50%); background:var(--text); color:#fff; padding:12px 22px; border-radius:999px; font-size:var(--fs-sm); z-index:200; box-shadow:0 8px 20px rgba(0,0,0,.25); opacity:0; transition:opacity .25s ease; pointer-events:none; max-width:90vw; text-align:center; }
+.toast.show{ opacity:1; }
+.skill-list{ margin:6px 0 14px; }
+.empty-state{ text-align:center; padding:40px 20px; color:var(--text-soft); }
+.empty-state .big{ font-size:40px; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<div id="saveErrorBanner" class="save-error-banner"><span id="saveErrorText">⚠ データの保存に失敗しました。</span> <button onclick="retryLastAction()">再試行する</button></div>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ==========================================================
+   フケプラ デモデータ・状態管理
+   ========================================================== */
+/* 厚生労働省「賃金構造基本統計調査の新職種区分案」の大分類（A〜K）をもとに、
+   仕事探しの現場で使いやすい粒度に整理した職種カテゴリー */
+const CATEGORIES = [
+  'IT・Web（技術者）',
+  'デザイン・クリエイティブ',
+  '教育',
+  '医療・保健',
+  '福祉・介護',
+  '事務',
+  '営業・販売',
+  'サービス（飲食・美容・接客）',
+  '農林漁業',
+  '製造・生産工程',
+  '建設・設備',
+  '運輸・物流',
+  '専門職・士業（経営・法務等）',
+  '伝統工芸・地域産業'
+];
+const STATUSES = ['応募中','面接設定済み','仕事中','提出済み','完了'];
+
+function uid(p){ return p + '_' + Math.random().toString(36).slice(2,9); }
+
+/* 職種にちなんだアイコン：2つの案件（ブリーフケース）が重なり合う＝複業のイメージ。
+   絵文字ではなく、内容にマッチした自作アイコンとして使用する。 */
+function logoMark(size){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <rect x="4" y="16" width="20" height="16" rx="3.5" stroke="#FFFFFF" stroke-width="2.3"/>
+    <path d="M10.5 16v-2.6a2.8 2.8 0 0 1 2.8-2.8h1.6a2.8 2.8 0 0 1 2.8 2.8V16" stroke="#FFFFFF" stroke-width="2.3" fill="none"/>
+    <rect x="24" y="23" width="20" height="16" rx="3.5" fill="#FFFFFF"/>
+    <path d="M30.5 23v-2.6a2.8 2.8 0 0 1 2.8-2.8h1.6a2.8 2.8 0 0 1 2.8 2.8V23" stroke="#2F7CB8" stroke-width="2.3" fill="none"/>
+    <circle cx="24" cy="23" r="2.8" fill="#FBEEDA" stroke="#1F5A8A" stroke-width="1.3"/>
+  </svg>`;
+}
+
+let DATA = {
+  companies: [
+    { id:'c1', name:'熊野の里 木工房', industry:'伝統工芸・地域産業', area:'和歌山県新宮市',
+      description:'熊野に伝わる伝統木工技術を受け継ぐ工房です。地域の職人技を全国に広め、次世代へ継承する仲間を探しています。',
+      reviews:[
+        {workerName:'佐藤 健二', rating:5, comment:'職人さんが丁寧に教えてくれて、伝統技術に触れる貴重な経験ができました。', date:'2026-05-12'},
+        {workerName:'鈴木 陽菜', rating:4, comment:'納期は少しタイトでしたが、やりがいのある仕事でした。', date:'2026-04-02'}
+      ]},
+    { id:'c2', name:'NPO法人 Go-Kuma-Kids', industry:'教育', area:'和歌山県新宮市',
+      description:'地域の子どもたちの学びを支援するNPOです。複業・兼業をテーマにした出前授業なども行っています。',
+      reviews:[
+        {workerName:'山本 陸', rating:5, comment:'子どもたちとの距離が近く、地域の温かさを感じました。', date:'2026-03-20'}
+      ]},
+    { id:'c3', name:'クラウドワークス株式会社', industry:'IT・Web（技術者）', area:'大阪府大阪市',
+      description:'中小企業向けのWeb制作・運用を手掛ける都市部の企業です。地方在住の方の専門性にも注目しています。',
+      reviews:[
+        {workerName:'田中 さくら', rating:4, comment:'リモートでのやり取りがスムーズで、都市部の仕事に地方から挑戦できました。', date:'2026-06-01'},
+        {workerName:'高橋 蓮', rating:5, comment:'裁量が大きく、スキルアップにつながりました。', date:'2026-02-18'}
+      ]},
+    { id:'c4', name:'イベント運営 SORA', industry:'サービス（飲食・美容・接客）', area:'福岡県福岡市',
+      description:'各地のマルシェやイベントの企画・運営を行っています。SNSでの発信が得意な方を探しています。',
+      reviews:[
+        {workerName:'伊藤 蒼', rating:4, comment:'イベント当日の雰囲気がよく、スタッフの仲も良かったです。', date:'2026-05-30'}
+      ]},
+    { id:'c5', name:'ひまわり訪問看護ステーション', industry:'医療・保健', area:'東京都世田谷区',
+      description:'地域の在宅医療を支える訪問看護ステーションです。看護記録のデジタル化やIT活用を進めています。',
+      reviews:[
+        {workerName:'松本 結衣', rating:5, comment:'医療現場の空気感を知ることができ、記録業務の重要性を実感しました。', date:'2026-04-11'}
+      ]},
+    { id:'c6', name:'福祉サポートみらい', industry:'福祉・介護', area:'北海道札幌市',
+      description:'高齢者施設・障害者施設の運営支援を行う法人です。レクリエーション企画など柔軟な働き方を歓迎しています。',
+      reviews:[
+        {workerName:'木村 遥', rating:4, comment:'利用者さんとの触れ合いを通じて福祉の仕事の魅力を知りました。', date:'2026-03-02'}
+      ]},
+    { id:'c7', name:'田中経理事務所', industry:'事務', area:'愛知県名古屋市',
+      description:'中小企業向けの記帳代行・経理サポートを行う事務所です。細かい作業が得意な方を歓迎します。',
+      reviews:[
+        {workerName:'中村 遼', rating:4, comment:'在宅でできる事務作業で、スキマ時間の活用にぴったりでした。', date:'2026-02-25'}
+      ]},
+    { id:'c8', name:'セールスパートナーズ株式会社', industry:'営業・販売', area:'福岡県福岡市',
+      description:'中小企業の新規開拓営業を代行する会社です。人と話すのが好きな方を求めています。',
+      reviews:[
+        {workerName:'橋本 悠真', rating:3, comment:'成果を数字で確認できるのでやりがいがありました。研修がもう少し欲しかったです。', date:'2026-01-30'}
+      ]},
+    { id:'c9', name:'大地の恵み農園', industry:'農林漁業', area:'長野県安曇野市',
+      description:'りんご・野菜を栽培する農園です。季節ごとの繁忙期に人手を必要としています。',
+      reviews:[
+        {workerName:'小林 美月', rating:5, comment:'自然の中で体を動かす仕事は気分転換にもなりました。', date:'2026-06-15'}
+      ]},
+    { id:'c10', name:'山田製作所', industry:'製造・生産工程', area:'静岡県浜松市',
+      description:'自動車部品の検査・軽作業を行う製造業です。丁寧な作業ができる方を歓迎します。',
+      reviews:[
+        {workerName:'渡辺 大輝', rating:4, comment:'マニュアルが整備されていて未経験でも安心して働けました。', date:'2026-05-05'}
+      ]},
+    { id:'c11', name:'匠建設工業', industry:'建設・設備', area:'埼玉県さいたま市',
+      description:'住宅リフォームを手掛ける建設会社です。現場事務や図面整理をサポートしてくれる人を探しています。',
+      reviews:[
+        {workerName:'加藤 蓮', rating:4, comment:'現場の雰囲気を知ることができ、建設業への理解が深まりました。', date:'2026-04-22'}
+      ]},
+    { id:'c12', name:'フレッシュ物流株式会社', industry:'運輸・物流', area:'千葉県船橋市',
+      description:'食品を中心とした配送を手掛ける物流会社です。配送ルートの見直しなど事務面のサポートも募集しています。',
+      reviews:[
+        {workerName:'斎藤 陽', rating:4, comment:'物流の仕組みを学べて、効率化のアイデアも採用してもらえました。', date:'2026-03-18'}
+      ]},
+    { id:'c13', name:'山本社会保険労務士事務所', industry:'専門職・士業（経営・法務等）', area:'東京都千代田区',
+      description:'中小企業の労務・給与計算をサポートする士業事務所です。正確な作業ができる方を求めています。',
+      reviews:[
+        {workerName:'井上 直人', rating:5, comment:'専門的な知識に触れられ、資格の勉強にもつながりました。', date:'2026-02-10'}
+      ]},
+  ],
+  jobs: [
+    { id:'j1', companyId:'c1', title:'木工品パッケージデザイン制作', category:'デザイン・クリエイティブ',
+      description:'熊野産の木工品（お椀・木皿など）の新しいパッケージデザインを制作していただきます。伝統と現代性を両立したデザインを希望しています。',
+      requiredSkills:['グラフィックデザイン','Illustrator','パッケージデザイン'], reward:30000, unit:'円/件', deadline:'2026-09-15', capacity:1, status:'募集中',
+      applicants:[
+        { id:'a1', workerId:'w1', status:'面接設定済み',
+          entrySheet:{motivation:'伝統工芸に興味があり、デザインの力で地域に貢献したいです。', availability:'平日放課後・土日終日', question:'', appliedAt:'2026-07-20'},
+          messages:[
+            {sender:'worker', text:'よろしくお願いします。過去の作品例はお送りした方がよいですか？', at:'2026-07-20 18:00'},
+            {sender:'company', text:'ぜひお送りください！面接のときに拝見させてください。', at:'2026-07-21 09:30'}
+          ],
+          interview:{datetime:'2026-08-05T15:00', method:'オンライン', memo:'Zoomのリンクは前日にお送りします。'},
+          submission:null, companyEvaluation:null, workerReview:null }
+      ]},
+    { id:'j2', companyId:'c2', title:'子ども向けワークショップ運営サポート', category:'教育',
+      description:'複業・兼業をテーマにした出前授業の企画・運営をサポートしていただきます。高校生や大学生も歓迎です。',
+      requiredSkills:['企画力','コミュニケーション'], reward:1200, unit:'円/時間', deadline:'2026-08-31', capacity:2, status:'募集中',
+      applicants:[
+        { id:'a3', workerId:'w1', status:'完了',
+          entrySheet:{motivation:'子どもたちと関わる仕事に興味があります。', availability:'夏休み期間中', question:'', appliedAt:'2026-07-01'},
+          messages:[
+            {sender:'worker', text:'当日の持ち物はありますか？', at:'2026-07-02 10:00'},
+            {sender:'company', text:'筆記用具のみで大丈夫です！', at:'2026-07-02 14:20'}
+          ],
+          interview:{datetime:'2026-07-05T10:00', method:'対面', memo:'新宮市民会館にて'},
+          submission:{text:'ワークショップ当日、進行のサポートと片付けを行いました。参加した子どもたちの様子をまとめたレポートも提出しました。', submittedAt:'2026-07-10'},
+          companyEvaluation:{rating:5, comment:'子どもたちへの声かけが上手で、安心して任せられました。', date:'2026-07-12'},
+          workerReview:{rating:5, comment:'スタッフの方々が温かく、地域の子どもたちの魅力を感じられる仕事でした。', date:'2026-07-12'} }
+      ]},
+    { id:'j3', companyId:'c3', title:'企業サイトの修正・コーディング', category:'IT・Web（技術者）',
+      description:'既存の企業サイトのレイアウト修正と、レスポンシブ対応のコーディングをお願いします。',
+      requiredSkills:['HTML/CSS','JavaScript','レスポンシブデザイン'], reward:50000, unit:'円/件', deadline:'2026-08-20', capacity:1, status:'募集中',
+      applicants:[
+        { id:'a2', workerId:'w1', status:'応募中',
+          entrySheet:{motivation:'地方にいながら都市部の仕事に挑戦してみたいです。', availability:'平日夜・土日', question:'リモートでの作業になりますか？', appliedAt:'2026-07-25'},
+          messages:[], interview:null, submission:null, companyEvaluation:null, workerReview:null }
+      ]},
+    { id:'j4', companyId:'c4', title:'地域イベントのSNS運用', category:'サービス（飲食・美容・接客）',
+      description:'月1回程度開催するマルシェイベントの告知・レポートをSNSで発信していただきます。',
+      requiredSkills:['SNS運用','写真撮影','ライティング'], reward:15000, unit:'円/月', deadline:'2026-09-01', capacity:1, status:'募集中', applicants:[] },
+    { id:'j5', companyId:'c1', title:'伝統木工技術の記録・動画編集', category:'伝統工芸・地域産業',
+      description:'職人の技術を後世に残すための記録動画を撮影・編集していただきます。', requiredSkills:['動画編集','撮影'],
+      reward:20000, unit:'円/件', deadline:'2026-09-30', capacity:1, status:'募集中', applicants:[] },
+    { id:'j6', companyId:'c5', title:'訪問看護記録のデジタル入力サポート', category:'医療・保健',
+      description:'訪問看護の記録用紙をもとに、電子カルテへのデータ入力を行っていただきます。医療の専門知識は不要です。',
+      requiredSkills:['パソコン入力','正確な作業'], reward:1300, unit:'円/時間', deadline:'2026-09-10', capacity:2, status:'募集中', applicants:[] },
+    { id:'j7', companyId:'c6', title:'高齢者施設のレクリエーション企画スタッフ', category:'福祉・介護',
+      description:'施設利用者向けのレクリエーション企画・運営をサポートしていただきます。介護資格は不要です。',
+      requiredSkills:['企画力','コミュニケーション'], reward:1100, unit:'円/時間', deadline:'2026-09-20', capacity:3, status:'募集中', applicants:[] },
+    { id:'j8', companyId:'c7', title:'経理データ入力・書類整理サポート', category:'事務',
+      description:'領収書や請求書のデータ入力、書類のファイリングをお願いします。在宅での作業も可能です。',
+      requiredSkills:['Excel','経理知識（歓迎）'], reward:1200, unit:'円/時間', deadline:'2026-08-25', capacity:1, status:'募集中', applicants:[] },
+    { id:'j9', companyId:'c8', title:'新規開拓営業アシスタント（テレアポ）', category:'営業・販売',
+      description:'新規顧客へのお電話でのご案内をお願いします。トークスクリプトを用意しているので未経験でも安心です。',
+      requiredSkills:['コミュニケーション','電話応対'], reward:1400, unit:'円/時間', deadline:'2026-09-05', capacity:2, status:'募集中', applicants:[] },
+    { id:'j10', companyId:'c9', title:'季節限定の農作業スタッフ（りんご収穫）', category:'農林漁業',
+      description:'収穫時期のりんご農園での収穫・選別作業をお願いします。体を動かす仕事が好きな方におすすめです。',
+      requiredSkills:['体力','屋外作業'], reward:1100, unit:'円/時間', deadline:'2026-10-01', capacity:5, status:'募集中', applicants:[] },
+    { id:'j11', companyId:'c10', title:'部品検査・軽作業スタッフ', category:'製造・生産工程',
+      description:'自動車部品の目視検査、簡単な梱包作業をお願いします。丁寧な作業ができる方を歓迎します。',
+      requiredSkills:['正確な作業','集中力'], reward:1150, unit:'円/時間', deadline:'2026-09-12', capacity:3, status:'募集中', applicants:[] },
+    { id:'j12', companyId:'c11', title:'現場事務・図面整理サポート', category:'建設・設備',
+      description:'リフォーム現場に関する書類作成や図面のデータ整理をお願いします。建設の知識がなくても大丈夫です。',
+      requiredSkills:['Excel','事務作業'], reward:1250, unit:'円/時間', deadline:'2026-09-18', capacity:1, status:'募集中', applicants:[] },
+    { id:'j13', companyId:'c12', title:'配送ルート最適化・事務サポート', category:'運輸・物流',
+      description:'配送データをもとにルートの見直しや、伝票整理などの事務作業をお願いします。',
+      requiredSkills:['Excel','データ分析（歓迎）'], reward:1300, unit:'円/時間', deadline:'2026-09-08', capacity:1, status:'募集中', applicants:[] },
+    { id:'j14', companyId:'c13', title:'給与計算補助・書類作成サポート', category:'専門職・士業（経営・法務等）',
+      description:'顧問先企業の給与計算のデータ入力や、各種書類の作成補助をお願いします。',
+      requiredSkills:['Excel','正確な作業'], reward:1400, unit:'円/時間', deadline:'2026-09-22', capacity:1, status:'募集中', applicants:[] },
+  ],
+  workers: [
+    { id:'w1', name:'田中 さくら', age:17, area:'和歌山県新宮市',
+      bio:'近畿大学附属新宮高等学校 在学中。地域の仕事と都市部の仕事、どちらにも挑戦してみたいと思っています。',
+      skills:['Webデザイン','SNS運用','接客'],
+      evaluations:[
+        {companyName:'地域カフェ ひだまり', jobTitle:'ドリンクメニュー考案', rating:5, comment:'新しい発想でメニューを提案してくれて助かりました。', date:'2026-01-20'}
+      ]}
+  ]
+};
+
+let session = null;       // { role:'worker'|'company', id:'w1'|'c1' }
+let route = 'login';
+let routeParams = {};
+
+/* ---------- インデックス（件数が増えても高速に検索できるようMapで管理） ---------- */
+let companiesIndex = new Map();
+let jobsIndex = new Map();
+let workersIndex = new Map();
+function rebuildIndices(){
+  companiesIndex = new Map(DATA.companies.map(c=>[c.id, c]));
+  jobsIndex = new Map(DATA.jobs.map(j=>[j.id, j]));
+  workersIndex = new Map(DATA.workers.map(w=>[w.id, w]));
+}
+
+/* ---------- helpers ---------- */
+function findCompany(id){ return companiesIndex.get(id); }
+function findWorker(id){ return workersIndex.get(id); }
+function findJob(id){ return jobsIndex.get(id); }
+function findApplication(jobId, appId){ const j=findJob(jobId); return j ? j.applicants.find(a=>a.id===appId) : null; }
+function myApplications(workerId){
+  let list=[];
+  DATA.jobs.forEach(j=>{ j.applicants.filter(a=>a.workerId===workerId).forEach(a=>list.push({job:j, app:a})); });
+  return list;
+}
+function companyJobs(companyId){ return DATA.jobs.filter(j=>j.companyId===companyId); }
+function avgRating(reviews){ if(!reviews.length) return 0; return (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length); }
+function starsHtml(rating){
+  const full = Math.round(rating);
+  return '<span class="stars">' + '★'.repeat(full) + '☆'.repeat(5-full) + '</span>';
+}
+function esc(str){ return (str||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(window._toastTimer); window._toastTimer=setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function fmtDate(d){ if(!d) return ''; return d; }
+
+/* ---------- 画面遷移（履歴APIと連動し、戻るボタンでもデータが消えないようにする） ---------- */
+function nav(r, params={}){
+  route = r; routeParams = params;
+  try{
+    history.pushState({route, routeParams, session}, '', '#'+route);
+  }catch(err){ console.warn('履歴の更新に失敗しました', err); }
+  render();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+window.addEventListener('popstate', (e)=>{
+  if(e.state){
+    route = e.state.route || 'login';
+    routeParams = e.state.routeParams || {};
+    session = e.state.session || null;
+  } else {
+    route = 'login'; routeParams = {}; session = null;
+  }
+  render();
+});
+
+/* ---------- 状態の自動保存・復元（ブラウザの戻る/再読み込みでも入力データが消えないようにする） ---------- */
+let _lastFailedAction = null;
+function attemptSave(){
+  try{
+    sessionStorage.setItem('fukepura_state', JSON.stringify({ DATA, session, route, routeParams }));
+    hideSaveError();
+  }catch(err){
+    console.warn('自動保存に失敗しました', err);
+    showSaveError('⚠ データの自動保存に失敗しました。入力内容はこの画面が開いている間は保持されます。', attemptSave);
+  }
+}
+function retrySave(){ attemptSave(); }
+function retryLastAction(){ if(typeof _lastFailedAction === 'function'){ hideSaveError(); _lastFailedAction(); } }
+function showSaveError(msg, retryFn){
+  const el = document.getElementById('saveErrorBanner');
+  const textEl = document.getElementById('saveErrorText');
+  if(textEl) textEl.textContent = msg;
+  _lastFailedAction = retryFn || null;
+  if(el) el.style.display = 'flex';
+}
+function hideSaveError(){
+  const el = document.getElementById('saveErrorBanner');
+  if(el) el.style.display = 'none';
+}
+function loadState(){
+  try{
+    const raw = sessionStorage.getItem('fukepura_state');
+    if(!raw) return false;
+    const parsed = JSON.parse(raw);
+    if(parsed && parsed.DATA){
+      DATA = parsed.DATA;
+      session = parsed.session || null;
+      route = parsed.route || 'login';
+      routeParams = parsed.routeParams || {};
+      return true;
+    }
+  }catch(err){
+    console.warn('保存データの復元に失敗しました', err);
+  }
+  return false;
+}
+
+/* ---------- 入力チェック共通処理 ---------- */
+function clearFieldErrors(form){
+  form.querySelectorAll('.input-error').forEach(el=>el.classList.remove('input-error'));
+  form.querySelectorAll('.field-error').forEach(el=>el.remove());
+}
+function setFieldError(fieldEl, msg){
+  if(!fieldEl) return;
+  fieldEl.classList.add('input-error');
+  const err = document.createElement('div');
+  err.className = 'field-error';
+  err.textContent = msg;
+  fieldEl.insertAdjacentElement('afterend', err);
+}
+/* rules: [{id, label, type:'text'|'number'|'date', required, min}] を渡すと検証してエラー表示する */
+function validateFields(form, rules){
+  clearFieldErrors(form);
+  let valid = true; let firstInvalid = null;
+  rules.forEach(rule=>{
+    const el = document.getElementById(rule.id);
+    if(!el) return;
+    const raw = el.value;
+    const value = (typeof raw === 'string') ? raw.trim() : raw;
+    let msg = '';
+    if(rule.required && !value){
+      msg = `${rule.label}を入力してください`;
+    } else if(value && rule.type==='number'){
+      const num = Number(value);
+      if(Number.isNaN(num)) msg = `${rule.label}には数字を入力してください`;
+      else if(rule.min!==undefined && num < rule.min) msg = `${rule.label}は${rule.min}以上で入力してください`;
+    } else if(value && rule.type==='date' && rule.notPast){
+      const today = new Date().toISOString().slice(0,10);
+      if(value < today) msg = `${rule.label}には今日以降の日付を指定してください`;
+    }
+    if(msg){
+      valid = false;
+      setFieldError(el, msg);
+      if(!firstInvalid) firstInvalid = el;
+    }
+  });
+  if(!valid){
+    showToast('入力内容をご確認ください');
+    if(firstInvalid) firstInvalid.focus();
+  }
+  return valid;
+}
+
+/* ---------- login / session ---------- */
+function loginAs(role){
+  session = { role, id: role==='worker' ? 'w1' : 'c1' };
+  nav(role==='worker' ? 'worker-home' : 'company-home');
+}
+function logout(){ session=null; nav('login'); }
+function exportData(){
+  try{
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'fukepura_data.json'; document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    showToast('データをダウンロードしました');
+  }catch(err){
+    console.warn('データのダウンロードに失敗しました', err);
+    showSaveError('⚠ データのダウンロードに失敗しました。もう一度お試しください。', exportData);
+  }
+}
+
+/* ---------- modal ---------- */
+function openModal(title, bodyHtml){
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box">
+        <div class="modal-head"><h2 style="margin:0;font-size:19px;">${title}</h2>
+          <button class="modal-close" onclick="closeModal()" aria-label="閉じる">×</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    </div>`;
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+
+/* ==========================================================
+   レンダリング
+   ========================================================== */
+function render(){
+  const app = document.getElementById('app');
+  if(route==='login'){ app.innerHTML = renderLogin(); }
+  else { app.innerHTML = renderHeader() + '<div class="container">' + renderBody() + '</div>'; }
+  attemptSave();
+}
+
+function renderHeader(){
+  const roleLabel = session.role==='worker' ? '働き手としてログイン中' : '受入企業としてログイン中';
+  const name = session.role==='worker' ? findWorker(session.id).name : findCompany(session.id).name;
+  const homeRoute = session.role==='worker' ? 'worker-home' : 'company-home';
+  return `
+  <div class="topbar"><div class="topbar-inner">
+    <div class="brand" onclick="nav('${homeRoute}')">
+      <div class="brand-mark">${logoMark(26)}</div>
+      <div class="brand-text"><h1>フケプラ</h1><span>副業・兼業支援プラットフォーム</span></div>
+    </div>
+    <div class="session-chip">🔵 ${roleLabel}：${esc(name)}</div>
+    <div class="topbar-actions">
+      ${session.role==='worker' ? `<button class="btn btn-outline btn-sm" onclick="nav('worker-mypage')">マイページ</button>` : ``}
+      <button class="btn btn-outline btn-sm" onclick="exportData()">データを保存</button>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">ログアウト</button>
+    </div>
+  </div></div>`;
+}
+
+function renderBody(){
+  switch(route){
+    case 'worker-home': return renderWorkerHome();
+    case 'worker-job-detail': return renderWorkerJobDetail(routeParams.jobId);
+    case 'worker-company-detail': return renderWorkerCompanyDetail(routeParams.companyId);
+    case 'worker-mypage': return renderWorkerMyPage();
+    case 'worker-application-detail': return renderWorkerApplicationDetail(routeParams.jobId, routeParams.appId);
+    case 'company-home': return renderCompanyHome();
+    case 'company-job-detail': return renderCompanyJobDetail(routeParams.jobId);
+    case 'company-applicant-detail': return renderCompanyApplicantDetail(routeParams.jobId, routeParams.appId);
+    default: return '';
+  }
+}
+
+/* ---------- ログイン画面 ---------- */
+function renderLogin(){
+  return `
+  <div class="login-wrap"><div class="login-box">
+    <div class="login-hero">
+      <div class="mark">${logoMark(42)}</div>
+      <h1 style="font-size:var(--fs-xxl);">フケプラ</h1>
+      <p class="muted">副業・兼業支援プラットフォーム ｜ 政策甲子園デモ版</p>
+      <p class="muted">本日は大会用に、どなたでもすぐにお試しいただけます。</p>
+    </div>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="icon">🧑‍💻</div>
+        <h2>働き手として利用する</h2>
+        <ul>
+          <li>仕事を探す・絞り込む</li>
+          <li>企業の口コミを見る</li>
+          <li>エントリー・チャット・提出</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="loginAs('worker')">働き手としてログイン（デモ）</button>
+      </div>
+      <div class="role-card">
+        <div class="icon">🏢</div>
+        <h2>受入企業として利用する</h2>
+        <ul>
+          <li>タスク単位で仕事を募集</li>
+          <li>応募者の評価履歴を確認</li>
+          <li>面接設定・評価まで一元管理</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="loginAs('company')">受入企業としてログイン（デモ）</button>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+/* ---------- 働き手：ホーム（求人一覧・絞り込み） ---------- */
+let workerFilter = { category:'', keyword:'' };
+function renderWorkerHome(){
+  const jobs = DATA.jobs.filter(j=>{
+    const c = findCompany(j.companyId);
+    const matchCat = !workerFilter.category || j.category===workerFilter.category;
+    const kw = workerFilter.keyword.trim();
+    const matchKw = !kw || (j.title+j.description+c.name).includes(kw);
+    return matchCat && matchKw;
+  });
+  return `
+  <h2 style="margin-top:24px;">仕事を探す</h2>
+  <p class="muted">気になる仕事を見つけて、エントリーしてみましょう。</p>
+  <div class="filter-bar card-soft" style="padding:16px 18px;">
+    <div class="form-group">
+      <label>職種で絞り込む</label>
+      <select onchange="workerFilter.category=this.value; render()">
+        <option value="">すべての職種</option>
+        ${CATEGORIES.map(c=>`<option value="${c}" ${workerFilter.category===c?'selected':''}>${c}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>キーワード検索</label>
+      <input type="text" placeholder="例：デザイン、SNS、木工..." value="${esc(workerFilter.keyword)}" oninput="workerFilter.keyword=this.value; render()">
+    </div>
+  </div>
+  <div class="grid">
+    ${jobs.length ? jobs.map(j=>{
+      const c = findCompany(j.companyId);
+      const applied = j.applicants.some(a=>a.workerId===session.id);
+      return `
+      <div class="job-card">
+        <span class="tag">${j.category}</span>
+        <h3>${esc(j.title)}</h3>
+        <div class="muted">🏢 ${esc(c.name)}（${esc(c.area)}）</div>
+        <div class="job-reward">${j.reward.toLocaleString()}${j.unit}</div>
+        <div class="muted">締切：${j.deadline}　募集人数：${j.capacity}名</div>
+        ${applied ? `<span class="badge badge-応募中" style="align-self:flex-start;">応募済み</span>` : ``}
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="nav('worker-job-detail',{jobId:'${j.id}'})">詳しく見る</button>
+      </div>`;
+    }).join('') : `<div class="empty-state"><div class="big">🔍</div>条件に合う仕事が見つかりませんでした。</div>`}
+  </div>`;
+}
+
+/* ---------- 働き手：求人詳細 ---------- */
+function renderWorkerJobDetail(jobId){
+  const j = findJob(jobId); const c = findCompany(j.companyId);
+  const myApp = j.applicants.find(a=>a.workerId===session.id);
+  return `
+  <button class="back-link" onclick="nav('worker-home')">← 求人一覧に戻る</button>
+  <div class="card">
+    <span class="tag">${j.category}</span>
+    <h2>${esc(j.title)}</h2>
+    <p class="muted" style="cursor:pointer;text-decoration:underline;" onclick="nav('worker-company-detail',{companyId:'${c.id}'})">🏢 ${esc(c.name)}（${esc(c.area)}）の求人</p>
+    <div class="job-reward" style="font-size:24px;">${j.reward.toLocaleString()}${j.unit}</div>
+    <p class="muted">締切：${j.deadline}　募集人数：${j.capacity}名</p>
+    <hr class="divider">
+    <h3>仕事内容</h3>
+    <p>${esc(j.description)}</p>
+    <h3>求めるスキル</h3>
+    <div class="skill-list">${j.requiredSkills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <hr class="divider">
+    ${myApp
+      ? `<p>あなたはこの仕事に <span class="badge badge-${myApp.status}">${myApp.status}</span> です。</p>
+         <button class="btn btn-primary" onclick="nav('worker-application-detail',{jobId:'${j.id}',appId:'${myApp.id}'})">応募状況を見る</button>`
+      : `<button class="btn btn-primary" onclick="openEntryModal('${j.id}')">この仕事にエントリーする</button>`}
+  </div>`;
+}
+
+function openEntryModal(jobId){
+  const j = findJob(jobId);
+  openModal('エントリーシート', `
+    <p class="muted">「${esc(j.title)}」への応募内容を入力してください。</p>
+    <form onsubmit="submitEntry(event,'${jobId}')">
+      <div class="form-group"><label>意気込み・志望動機</label><textarea id="entryMotivation" required placeholder="この仕事に応募する理由ややってみたいことを書いてください"></textarea></div>
+      <div class="form-group"><label>対応可能な時間帯</label><input type="text" id="entryAvailability" placeholder="例：平日夜・土日終日" required></div>
+      <div class="form-group"><label>企業への質問（任意）</label><textarea id="entryQuestion" placeholder="気になることがあれば書いてください"></textarea></div>
+      <button type="submit" class="btn btn-primary btn-block">エントリーを送信する</button>
+    </form>`);
+}
+function submitEntry(e, jobId){
+  e.preventDefault();
+  const form = e.target;
+  const valid = validateFields(form, [
+    {id:'entryMotivation', label:'意気込み・志望動機', required:true},
+    {id:'entryAvailability', label:'対応可能な時間帯', required:true}
+  ]);
+  if(!valid) return;
+  const j = findJob(jobId);
+  const motivation = document.getElementById('entryMotivation').value.trim();
+  const availability = document.getElementById('entryAvailability').value.trim();
+  const question = document.getElementById('entryQuestion').value.trim();
+  const app = { id:uid('a'), workerId:session.id, status:'応募中',
+    entrySheet:{ motivation, availability, question, appliedAt: new Date().toISOString().slice(0,10) },
+    messages: question ? [{sender:'worker', text:question, at:new Date().toLocaleString('ja-JP')}] : [],
+    interview:null, submission:null, companyEvaluation:null, workerReview:null };
+  j.applicants.push(app);
+  closeModal(); showToast('エントリーしました！');
+  nav('worker-application-detail', {jobId:j.id, appId:app.id});
+}
+
+/* ---------- 働き手：企業詳細（口コミ） ---------- */
+function renderWorkerCompanyDetail(companyId){
+  const c = findCompany(companyId);
+  const jobs = companyJobs(companyId).filter(j=>j.status==='募集中');
+  const ar = avgRating(c.reviews);
+  return `
+  <button class="back-link" onclick="nav('worker-home')">← 求人一覧に戻る</button>
+  <div class="card">
+    <h2>${esc(c.name)}</h2>
+    <div class="muted">${esc(c.industry)}｜${esc(c.area)}</div>
+    <p style="margin-top:12px;">${esc(c.description)}</p>
+    <div>${starsHtml(ar)} <span class="muted">平均評価 ${ar.toFixed(1)}（${c.reviews.length}件の口コミ）</span></div>
+  </div>
+  <h3 class="section-title"><span class="num">1</span>働き手からの口コミ</h3>
+  <div class="card">
+    ${c.reviews.length ? c.reviews.map(r=>`
+      <div class="review-item">
+        <div>${starsHtml(r.rating)} <strong>${esc(r.workerName)}</strong> <span class="muted">（${r.date}）</span></div>
+        <p style="margin-top:6px;">${esc(r.comment)}</p>
+      </div>`).join('') : `<p class="muted">まだ口コミがありません。</p>`}
+  </div>
+  <h3 class="section-title"><span class="num">2</span>募集中の仕事</h3>
+  <div class="grid">
+    ${jobs.length ? jobs.map(j=>`
+      <div class="job-card">
+        <span class="tag">${j.category}</span>
+        <h3>${esc(j.title)}</h3>
+        <div class="job-reward">${j.reward.toLocaleString()}${j.unit}</div>
+        <button class="btn btn-primary btn-sm" onclick="nav('worker-job-detail',{jobId:'${j.id}'})">詳しく見る</button>
+      </div>`).join('') : `<p class="muted">現在募集中の仕事はありません。</p>`}
+  </div>`;
+}
+
+/* ---------- 働き手：マイページ ---------- */
+function renderWorkerMyPage(){
+  const list = myApplications(session.id);
+  return `
+  <h2 style="margin-top:24px;">マイページ</h2>
+  <p class="muted">これまでにエントリーした仕事の一覧です。</p>
+  <div class="card">
+    ${list.length ? list.map(({job,app})=>{
+      const c = findCompany(job.companyId);
+      return `
+      <div class="applicant-row">
+        <div>
+          <strong>${esc(job.title)}</strong><br>
+          <span class="muted">🏢 ${esc(c.name)}　応募日：${app.entrySheet.appliedAt}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge badge-${app.status}">${app.status}</span>
+          <button class="btn btn-outline btn-sm" onclick="nav('worker-application-detail',{jobId:'${job.id}',appId:'${app.id}'})">詳しく見る</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty-state"><div class="big">📭</div>まだエントリーした仕事がありません。<br><button class="btn btn-primary" style="margin-top:14px;" onclick="nav('worker-home')">仕事を探す</button></div>`}
+  </div>`;
+}
+
+/* ---------- 働き手：応募詳細（ステッパー・チャット・提出・評価） ---------- */
+function renderWorkerApplicationDetail(jobId, appId){
+  const j = findJob(jobId); const app = findApplication(jobId, appId); const c = findCompany(j.companyId);
+  return `
+  <button class="back-link" onclick="nav('worker-mypage')">← マイページに戻る</button>
+  <div class="card">
+    <span class="tag">${j.category}</span>
+    <h2>${esc(j.title)}</h2>
+    <p class="muted">🏢 <span style="cursor:pointer;text-decoration:underline;" onclick="nav('worker-company-detail',{companyId:'${c.id}'})">${esc(c.name)}</span></p>
+    ${renderStepper(app.status)}
+  </div>
+
+  <h3 class="section-title"><span class="num">1</span>エントリー内容</h3>
+  <div class="card">
+    <p><strong>意気込み：</strong>${esc(app.entrySheet.motivation)}</p>
+    <p><strong>対応可能な時間帯：</strong>${esc(app.entrySheet.availability)}</p>
+    ${app.entrySheet.question ? `<p><strong>質問：</strong>${esc(app.entrySheet.question)}</p>` : ''}
+  </div>
+
+  ${app.interview ? `
+  <h3 class="section-title"><span class="num">2</span>面接について</h3>
+  <div class="card">
+    <p><strong>日時：</strong>${app.interview.datetime.replace('T',' ')}</p>
+    <p><strong>方法：</strong>${esc(app.interview.method)}</p>
+    ${app.interview.memo ? `<p><strong>連絡事項：</strong>${esc(app.interview.memo)}</p>` : ''}
+  </div>` : ''}
+
+  ${(app.status==='仕事中') ? `
+  <h3 class="section-title"><span class="num">3</span>成果物の提出</h3>
+  <div class="card">
+    <p class="muted">仕事が完了したら、成果物の内容やリンクを入力して提出してください。</p>
+    <form onsubmit="submitWork(event,'${jobId}','${appId}')">
+      <div class="form-group"><textarea id="submissionText" required placeholder="成果物の説明やリンクなどを入力してください"></textarea></div>
+      <button type="submit" class="btn btn-primary">提出する</button>
+    </form>
+  </div>` : ''}
+
+  ${app.submission ? `
+  <h3 class="section-title"><span class="num">3</span>提出した内容</h3>
+  <div class="card"><p>${esc(app.submission.text)}</p><p class="muted">提出日：${app.submission.submittedAt}</p></div>` : ''}
+
+  ${app.companyEvaluation ? `
+  <h3 class="section-title"><span class="num">4</span>企業からの評価</h3>
+  <div class="card">
+    <div>${starsHtml(app.companyEvaluation.rating)}</div>
+    <p style="margin-top:6px;">${esc(app.companyEvaluation.comment)}</p>
+  </div>` : ''}
+
+  ${(app.status==='完了') ? `
+  <h3 class="section-title"><span class="num">5</span>企業への口コミ</h3>
+  <div class="card">
+    ${app.workerReview
+      ? `<div>${starsHtml(app.workerReview.rating)}</div><p style="margin-top:6px;">${esc(app.workerReview.comment)}</p>`
+      : `<form onsubmit="submitCompanyReview(event,'${jobId}','${appId}')">
+          <div class="form-group"><label>評価</label>
+            <select id="reviewRating">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select>
+          </div>
+          <div class="form-group"><label>コメント</label><textarea id="reviewComment" required placeholder="この企業での仕事の感想を書いてください"></textarea></div>
+          <button type="submit" class="btn btn-primary">口コミを投稿する</button>
+        </form>`}
+  </div>` : ''}
+
+  <h3 class="section-title"><span class="num">${app.status==='完了'?6:(app.interview?3:2)}</span>企業とのやりとり</h3>
+  <div class="card">${renderChat(app, 'worker')}
+    <div class="chat-input">
+      <textarea id="chatInputWorker" placeholder="メッセージを入力..."></textarea>
+      <button class="btn btn-primary" onclick="sendMessage('${jobId}','${appId}','worker')">送信</button>
+    </div>
+  </div>`;
+}
+
+function renderStepper(status){
+  const idx = STATUSES.indexOf(status);
+  return `<div class="stepper">
+    ${STATUSES.map((s,i)=>`
+      <div class="step ${i<idx?'done':''} ${i===idx?'current':''}">
+        <div class="dot">${i<idx?'✓':(i+1)}</div>
+        <div class="label">${s}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function renderChat(app, viewerRole){
+  if(!app.messages.length) return `<div class="empty-chat">まだメッセージはありません。質問があれば送ってみましょう。</div>`;
+  return `<div class="chat-box">
+    ${app.messages.map(m=>`
+      <div class="msg msg-${m.sender}">${esc(m.text)}<div class="meta">${m.sender==='worker'?'働き手':'企業'}・${m.at}</div></div>
+    `).join('')}
+  </div>`;
+}
+function sendMessage(jobId, appId, sender){
+  const inputId = sender==='worker' ? 'chatInputWorker' : 'chatInputCompany';
+  const el = document.getElementById(inputId);
+  const text = el.value.trim();
+  if(!text){ showToast('メッセージを入力してください'); el.focus(); return; }
+  const app = findApplication(jobId, appId);
+  app.messages.push({sender, text, at:new Date().toLocaleString('ja-JP')});
+  render();
+  if(sender==='worker') nav('worker-application-detail',{jobId,appId}); else nav('company-applicant-detail',{jobId,appId});
+}
+function submitWork(e, jobId, appId){
+  e.preventDefault();
+  const valid = validateFields(e.target, [
+    {id:'submissionText', label:'成果物の説明', required:true}
+  ]);
+  if(!valid) return;
+  const app = findApplication(jobId, appId);
+  app.submission = { text: document.getElementById('submissionText').value.trim(), submittedAt: new Date().toISOString().slice(0,10) };
+  app.status = '提出済み';
+  showToast('提出しました');
+  nav('worker-application-detail',{jobId,appId});
+}
+function submitCompanyReview(e, jobId, appId){
+  e.preventDefault();
+  const valid = validateFields(e.target, [
+    {id:'reviewComment', label:'コメント', required:true}
+  ]);
+  if(!valid) return;
+  const app = findApplication(jobId, appId); const j = findJob(jobId); const c = findCompany(j.companyId);
+  const rating = parseInt(document.getElementById('reviewRating').value,10);
+  const comment = document.getElementById('reviewComment').value.trim();
+  app.workerReview = { rating, comment, date:new Date().toISOString().slice(0,10) };
+  c.reviews.push({ workerName: findWorker(app.workerId).name, rating, comment, date:new Date().toISOString().slice(0,10) });
+  showToast('口コミを投稿しました');
+  nav('worker-application-detail',{jobId,appId});
+}
+
+/* ---------- 受入企業：ホーム ---------- */
+function renderCompanyHome(){
+  const c = findCompany(session.id);
+  const jobs = companyJobs(session.id);
+  const ar = avgRating(c.reviews);
+  return `
+  <h2 style="margin-top:24px;">${esc(c.name)}の管理画面</h2>
+  <div class="card">
+    <p class="muted">${esc(c.industry)}｜${esc(c.area)}</p>
+    <p>${esc(c.description)}</p>
+    <div>${starsHtml(ar)} <span class="muted">あなたの企業への口コミ評価　平均 ${ar.toFixed(1)}（${c.reviews.length}件）</span></div>
+  </div>
+
+  <div class="section-title" style="justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;"><span class="num">1</span><h3 style="margin:0;">募集中の仕事</h3></div>
+    <button class="btn btn-primary btn-sm" onclick="openJobFormModal()">＋ 新しい仕事を募集する</button>
+  </div>
+  <div class="grid">
+    ${jobs.length ? jobs.map(j=>{
+      const count = j.applicants.length;
+      return `
+      <div class="job-card">
+        <span class="tag">${j.category}</span>
+        <h3>${esc(j.title)}</h3>
+        <div class="job-reward">${j.reward.toLocaleString()}${j.unit}</div>
+        <div class="muted">締切：${j.deadline}　応募者：${count}名</div>
+        <button class="btn btn-primary btn-sm" onclick="nav('company-job-detail',{jobId:'${j.id}'})">応募者を見る</button>
+      </div>`;
+    }).join('') : `<p class="muted">まだ求人を掲載していません。</p>`}
+  </div>
+
+  <h3 class="section-title"><span class="num">2</span>あなたの企業への口コミ</h3>
+  <div class="card">
+    ${c.reviews.length ? c.reviews.map(r=>`
+      <div class="review-item">
+        <div>${starsHtml(r.rating)} <strong>${esc(r.workerName)}</strong> <span class="muted">（${r.date}）</span></div>
+        <p style="margin-top:6px;">${esc(r.comment)}</p>
+      </div>`).join('') : `<p class="muted">まだ口コミがありません。</p>`}
+  </div>`;
+}
+
+function openJobFormModal(){
+  openModal('新しい仕事を募集する', `
+    <form onsubmit="submitNewJob(event)">
+      <div class="form-group"><label>タイトル</label><input type="text" id="jobTitle" required placeholder="例：ホームページのバナー制作"></div>
+      <div class="row-2">
+        <div class="form-group"><label>職種</label><select id="jobCategory">${CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+        <div class="form-group"><label>募集人数</label><input type="number" id="jobCapacity" min="1" value="1" required></div>
+      </div>
+      <div class="form-group"><label>仕事内容</label><textarea id="jobDescription" required placeholder="具体的な業務内容を書いてください"></textarea></div>
+      <div class="form-group"><label>必要なスキル（カンマ区切り）</label><input type="text" id="jobSkills" placeholder="例：デザイン, Illustrator"></div>
+      <div class="row-2">
+        <div class="form-group"><label>報酬</label><input type="number" id="jobReward" min="0" required placeholder="30000"></div>
+        <div class="form-group"><label>単位</label><select id="jobUnit"><option>円/件</option><option>円/時間</option><option>円/月</option></select></div>
+      </div>
+      <div class="form-group"><label>応募締切</label><input type="date" id="jobDeadline" required></div>
+      <button type="submit" class="btn btn-primary btn-block">この内容で募集する</button>
+    </form>`);
+}
+function submitNewJob(e){
+  e.preventDefault();
+  const valid = validateFields(e.target, [
+    {id:'jobTitle', label:'タイトル', required:true},
+    {id:'jobDescription', label:'仕事内容', required:true},
+    {id:'jobCapacity', label:'募集人数', required:true, type:'number', min:1},
+    {id:'jobReward', label:'報酬', required:true, type:'number', min:0},
+    {id:'jobDeadline', label:'応募締切', required:true, type:'date', notPast:true}
+  ]);
+  if(!valid) return;
+  const skills = document.getElementById('jobSkills').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const job = {
+    id: uid('j'), companyId: session.id,
+    title: document.getElementById('jobTitle').value.trim(),
+    category: document.getElementById('jobCategory').value,
+    description: document.getElementById('jobDescription').value.trim(),
+    requiredSkills: skills.length ? skills : ['特になし'],
+    reward: parseInt(document.getElementById('jobReward').value,10) || 0,
+    unit: document.getElementById('jobUnit').value,
+    deadline: document.getElementById('jobDeadline').value,
+    capacity: parseInt(document.getElementById('jobCapacity').value,10) || 1,
+    status:'募集中', applicants:[]
+  };
+  DATA.jobs.push(job);
+  jobsIndex.set(job.id, job);
+  closeModal(); showToast('仕事を募集しました');
+  nav('company-home');
+}
+
+/* ---------- 受入企業：求人ごとの応募者一覧 ---------- */
+function renderCompanyJobDetail(jobId){
+  const j = findJob(jobId);
+  return `
+  <button class="back-link" onclick="nav('company-home')">← 管理画面に戻る</button>
+  <div class="card">
+    <span class="tag">${j.category}</span>
+    <h2>${esc(j.title)}</h2>
+    <p>${esc(j.description)}</p>
+    <div class="skill-list">${j.requiredSkills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <p class="muted">報酬：${j.reward.toLocaleString()}${j.unit}　締切：${j.deadline}　募集人数：${j.capacity}名</p>
+  </div>
+  <h3 class="section-title"><span class="num">1</span>応募者一覧（${j.applicants.length}名）</h3>
+  <div class="card">
+    ${j.applicants.length ? j.applicants.map(a=>{
+      const w = findWorker(a.workerId);
+      return `
+      <div class="applicant-row">
+        <div><strong>${esc(w.name)}</strong><br><span class="muted">${esc(w.area)}　応募日：${a.entrySheet.appliedAt}</span></div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="badge badge-${a.status}">${a.status}</span>
+          <button class="btn btn-outline btn-sm" onclick="nav('company-applicant-detail',{jobId:'${j.id}',appId:'${a.id}'})">詳しく見る</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty-state"><div class="big">📭</div>まだ応募がありません。</div>`}
+  </div>`;
+}
+
+/* ---------- 受入企業：応募者詳細 ---------- */
+function renderCompanyApplicantDetail(jobId, appId){
+  const j = findJob(jobId); const app = findApplication(jobId, appId); const w = findWorker(app.workerId);
+  return `
+  <button class="back-link" onclick="nav('company-job-detail',{jobId:'${jobId}'})">← 応募者一覧に戻る</button>
+  <div class="card">
+    <h2>${esc(w.name)}さん（${w.age}歳）</h2>
+    <p class="muted">${esc(w.area)}</p>
+    <p>${esc(w.bio)}</p>
+    <div class="skill-list">${w.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+    ${renderStepper(app.status)}
+  </div>
+
+  <h3 class="section-title"><span class="num">1</span>これまでの評価履歴</h3>
+  <div class="card">
+    ${w.evaluations.length ? w.evaluations.map(ev=>`
+      <div class="review-item">
+        <div>${starsHtml(ev.rating)} <strong>${esc(ev.companyName)}</strong> <span class="muted">「${esc(ev.jobTitle)}」・${ev.date}</span></div>
+        <p style="margin-top:6px;">${esc(ev.comment)}</p>
+      </div>`).join('') : `<p class="muted">まだ評価履歴がありません。</p>`}
+  </div>
+
+  <h3 class="section-title"><span class="num">2</span>エントリー内容</h3>
+  <div class="card">
+    <p><strong>意気込み：</strong>${esc(app.entrySheet.motivation)}</p>
+    <p><strong>対応可能な時間帯：</strong>${esc(app.entrySheet.availability)}</p>
+    ${app.entrySheet.question ? `<p><strong>質問：</strong>${esc(app.entrySheet.question)}</p>` : ''}
+  </div>
+
+  <h3 class="section-title"><span class="num">3</span>選考・仕事の進行</h3>
+  <div class="card">
+    ${app.interview ? `
+      <p><strong>面接日時：</strong>${app.interview.datetime.replace('T',' ')}（${esc(app.interview.method)}）</p>
+      ${app.interview.memo ? `<p class="muted">${esc(app.interview.memo)}</p>` : ''}
+    ` : ''}
+
+    ${app.status==='応募中' ? `<button class="btn btn-primary" onclick="openInterviewModal('${jobId}','${appId}')">面接を設定する</button>` : ''}
+    ${app.status==='面接設定済み' ? `<button class="btn btn-primary" onclick="assignWork('${jobId}','${appId}')">仕事を依頼する</button>` : ''}
+    ${app.status==='仕事中' ? `<p class="muted">提出をお待ちください。</p>` : ''}
+
+    ${app.submission ? `
+      <hr class="divider">
+      <p><strong>提出内容：</strong>${esc(app.submission.text)}</p>
+      <p class="muted">提出日：${app.submission.submittedAt}</p>
+    ` : ''}
+
+    ${app.status==='提出済み' ? `<button class="btn btn-primary" onclick="openEvaluationModal('${jobId}','${appId}')">評価して完了する</button>` : ''}
+
+    ${app.companyEvaluation ? `
+      <hr class="divider">
+      <p><strong>あなたの評価：</strong></p>
+      <div>${starsHtml(app.companyEvaluation.rating)}</div>
+      <p>${esc(app.companyEvaluation.comment)}</p>
+    ` : ''}
+  </div>
+
+  <h3 class="section-title"><span class="num">4</span>チャット・質問への回答</h3>
+  <div class="card">${renderChat(app,'company')}
+    <div class="chat-input">
+      <textarea id="chatInputCompany" placeholder="メッセージを入力..."></textarea>
+      <button class="btn btn-primary" onclick="sendMessage('${jobId}','${appId}','company')">送信</button>
+    </div>
+  </div>`;
+}
+
+function openInterviewModal(jobId, appId){
+  openModal('面接を設定する', `
+    <form onsubmit="submitInterview(event,'${jobId}','${appId}')">
+      <div class="form-group"><label>日時</label><input type="datetime-local" id="ivDatetime" required></div>
+      <div class="form-group"><label>方法</label><select id="ivMethod"><option>オンライン</option><option>対面</option><option>電話</option></select></div>
+      <div class="form-group"><label>連絡事項（任意）</label><textarea id="ivMemo" placeholder="場所やURLなど"></textarea></div>
+      <button type="submit" class="btn btn-primary btn-block">設定する</button>
+    </form>`);
+}
+function submitInterview(e, jobId, appId){
+  e.preventDefault();
+  const valid = validateFields(e.target, [
+    {id:'ivDatetime', label:'面接日時', required:true}
+  ]);
+  if(!valid) return;
+  const app = findApplication(jobId, appId);
+  app.interview = { datetime:document.getElementById('ivDatetime').value, method:document.getElementById('ivMethod').value, memo:document.getElementById('ivMemo').value.trim() };
+  app.status = '面接設定済み';
+  closeModal(); showToast('面接を設定しました');
+  nav('company-applicant-detail',{jobId,appId});
+}
+function assignWork(jobId, appId){
+  const app = findApplication(jobId, appId);
+  app.status = '仕事中';
+  showToast('仕事を依頼しました');
+  nav('company-applicant-detail',{jobId,appId});
+}
+function openEvaluationModal(jobId, appId){
+  openModal('応募者を評価する', `
+    <form onsubmit="submitEvaluation(event,'${jobId}','${appId}')">
+      <div class="form-group"><label>評価</label>
+        <select id="evalRating">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select>
+      </div>
+      <div class="form-group"><label>コメント</label><textarea id="evalComment" required placeholder="仕事ぶりについてのコメントを書いてください"></textarea></div>
+      <button type="submit" class="btn btn-primary btn-block">評価して完了にする</button>
+    </form>`);
+}
+function submitEvaluation(e, jobId, appId){
+  e.preventDefault();
+  const valid = validateFields(e.target, [
+    {id:'evalComment', label:'コメント', required:true}
+  ]);
+  if(!valid) return;
+  const j = findJob(jobId); const app = findApplication(jobId, appId); const w = findWorker(app.workerId); const c = findCompany(j.companyId);
+  const rating = parseInt(document.getElementById('evalRating').value,10);
+  const comment = document.getElementById('evalComment').value.trim();
+  const date = new Date().toISOString().slice(0,10);
+  app.companyEvaluation = { rating, comment, date };
+  app.status = '完了';
+  w.evaluations.push({ companyName:c.name, jobTitle:j.title, rating, comment, date });
+  closeModal(); showToast('評価を登録し、仕事を完了しました');
+  nav('company-applicant-detail',{jobId,appId});
+}
+
+/* ---------- 初期化 ---------- */
+loadState();
+rebuildIndices();
+try{ history.replaceState({route, routeParams, session}, '', '#'+route); }catch(err){ console.warn('履歴の初期化に失敗しました', err); }
+render();
+</script>
+</body>
+</html>
